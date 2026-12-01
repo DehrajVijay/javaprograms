@@ -3,39 +3,58 @@ package com.dbaconnection;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Scanner;
 
 public class EmployeeInsertData {
-
-	private static final String INSERT_SQL = "INSERT INTO EMP_TEST (EMP_ID, EMP_NAME, EMP_EMAIL) VALUES (?, ?, ?)";
+	private static final String INSERT_SQL = "INSERT INTO STUDENT (ID, NAME, EMAIL) VALUES (?, ?, ?)";
+	private static final String SELECT_SQL = "SELECT * FROM STUDENT";
 
 	public static void main(String[] args) {
-		// Connection conn =null;
-		// PreparedStatement pstmt= null;
+		// Scanner is also AutoCloseable in Java 1.8
+		try (Scanner sc = new Scanner(System.in)) {
 
-		try (
-				// 1. Get connection
-				Connection conn = DriverManager.getConnection(DBPropertyLoader.getUrl(), DBPropertyLoader.getUser(),
-						DBPropertyLoader.getPassword());
+			System.out.println("Press 'i' to Insert or 's' to Select:");
+			String entry = sc.next();
 
-				// 2. Prepare statement
-				PreparedStatement pstmt = conn.prepareStatement(INSERT_SQL)) {
+			// 1. Open Connection - Auto-closed by try-with-resources
+			try (Connection conn = DriverManager.getConnection(DBPropertyLoader.getUrl(), DBPropertyLoader.getUser(),
+					DBPropertyLoader.getPassword())) {
 
-			// 3. set values
+				if (entry.equalsIgnoreCase("i")) {
+					// 2. Dynamic Insert block
+					try (PreparedStatement pstmt = conn.prepareStatement(INSERT_SQL)) {
+						System.out.print("Enter ID: ");
+						pstmt.setInt(1, sc.nextInt());
+						System.out.print("Enter Name: ");
+						pstmt.setString(2, sc.next());
+						System.out.print("Enter Email: ");
+						pstmt.setString(3, sc.next());
 
-			pstmt.setInt(1, 102);
-			pstmt.setString(2, "Rudra");
-			pstmt.setString(3, "Rudra@Test.com");
+						pstmt.executeUpdate();
+						System.out.println("Insert successful!");
+					} // pstmt auto-closed here
 
-			// 4. Execute Update
-			pstmt.executeUpdate();
-			System.out.println("Insert successful");
+				} else if (entry.equalsIgnoreCase("s")) {
+					// 3. Dynamic Select block
+					// In Java 1.8, you can declare both pstmt and rs in the header
+					try (PreparedStatement pstmt = conn.prepareStatement(SELECT_SQL);
+							ResultSet rs = pstmt.executeQuery()) {
 
-		} catch (SQLException e) {
+						System.out.println("--- Current Student Data ---");
+						while (rs.next()) {
+							System.out.println("ID: " + rs.getInt("ID") + ", Name: " + rs.getString("NAME")
+									+ ", Email: " + rs.getString("EMAIL"));
+						}
+					} // rs and pstmt auto-closed here
+				}
 
-			e.printStackTrace();
-		}
+			} catch (SQLException e) {
+				System.err.println("Database Error: " + e.getMessage());
+			}
+			// conn is auto-closed here
 
+		} // sc (Scanner) is auto-closed here
 	}
-
 }

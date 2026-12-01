@@ -22,5 +22,6 @@ public class MapTest {
 
 			System.out.println(hp.containsKey(name) ? name + "=" + hp.get(name) : "Not found");
 		}
+	sc.close();
 	}
 }

@@ -30,9 +30,10 @@ public class ApiCalling {
 		System.out.println(response.body());
 
 	}
-				
+
 	public static void TrainsBetweenStation(String from, String to) throws IOException, InterruptedException {
-		String url = "https://irctc1.p.rapidapi.com/api/v2/trainBetweenStations?fromStationCode="+from+"&toStationCode="+to;
+		String url = "https://irctc1.p.rapidapi.com/api/v2/trainBetweenStations?fromStationCode=" + from
+				+ "&toStationCode=" + to;
 		HttpRequest request = HttpRequest.newBuilder().uri(URI.create(url))
 				.header("X-RapidAPI-Key", "bc8ad96066msh8ec92c436f58b18p158c56jsn1ee72ef31452")
 				.header("X-RapidAPI-Host", "irctc1.p.rapidapi.com").method("GET", HttpRequest.BodyPublishers.noBody())

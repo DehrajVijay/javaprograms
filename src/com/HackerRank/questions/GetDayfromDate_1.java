@@ -1,42 +1,38 @@
 package com.HackerRank.questions;
 
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.FileWriter;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.util.Calendar;
 import java.util.Locale;
+import java.util.Scanner;
 
 // Creating a findDay method 
 class Result {
-	public static String findDay(int month, int day, int year) {
+	public static String findDay(int day, int month, int year) {
 		Calendar cal = Calendar.getInstance();
-		cal.set(year, month - 1, day);
-		
+		cal.set(year, month - 1, day); // value for month is 0 based. eg: 0 jan, 1 feb
 
-		 String dayMonth = cal.getDisplayName(cal.DAY_OF_WEEK, cal.LONG,
-		Locale.US).toUpperCase();
+		String dayMonth = cal.getDisplayName(cal.DAY_OF_WEEK, cal.LONG,
+				Locale.US).toUpperCase();
 
-		 return dayMonth;
+		return dayMonth;
 	}
 }
 
 public class GetDayfromDate_1 {
 
 	public static void main(String[] args) throws IOException {
-		System.out.println("Enter the data");
-		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-		BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(System.getenv("OUTPUT_PATH")));
-		String[] firstMultipleInput = br.readLine().replaceAll("\\s+$", "").split(" ");
-		int month = Integer.parseInt(firstMultipleInput[0]);
-		int day = Integer.parseInt(firstMultipleInput[1]);
-		int year = Integer.parseInt(firstMultipleInput[2]);
-		String res = Result.findDay(month, day, year);
-		bufferedWriter.write(res);
-		bufferedWriter.newLine();
-		br.close();
-		bufferedWriter.close();
+		System.out.println("Enter the date");
+		Scanner sc = new Scanner(System.in);
+
+		int day = sc.nextInt();
+		int month = sc.nextInt();
+		int year = sc.nextInt();
+		String result = Result.findDay(day, month, year);
+
+		System.out.println(result);
+		System.out.printf("%02d %02d %02d is %s%n", day, month, year, result);
+		sc.close();
+
 	}
 
 }

@@ -1,1 +1,28 @@
-/bin/
+# --- Java Specific ---
+*.class
+*.jar
+*.war
+*.ear
+*.docx
+*.md
+*.pdf
+*.txt
+*.html
+
+# --- Eclipse Specific ---
+# The folder where Eclipse puts your compiled classes
+bin/
+
+# Metadata and settings
+.metadata
+.settings/
+.loadpath
+.recommenders
+
+# External tool builders and launch configs
+.externalToolBuilders/
+*.launch
+
+# --- OS Specific (Optional but recommended) ---
+.DS_Store
+thumbs.db

@@ -1,7 +1,5 @@
 package com.lambdaexpression;
 
-import java.util.function.*;
-
 interface FuncInterface {
 	void abstractFun(int x);
 

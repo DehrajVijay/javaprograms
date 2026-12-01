@@ -2,7 +2,7 @@ package com.dbaconnection;
 
 import java.io.InputStream;
 import java.util.Properties;
-
+//Utility class.
 public class DBPropertyLoader {
 
     private static final Properties properties = new Properties();
