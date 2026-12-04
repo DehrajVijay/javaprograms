@@ -1,0 +1,67 @@
+{
+	"folders": [
+		{
+			"path": "../../.."
+		},
+		{
+			"path": "../../../../collections"
+		},
+		{
+			"path": "../../../../InventoryManagementSystem"
+		},
+		{
+			"path": "../../../../Jdbc_Mysql_Servlet_Jsp"
+		},
+		{
+			"path": "../../../../JournalApp"
+		},
+		{
+			"path": "../../../../Patterns"
+		},
+		{
+			"path": "../../../../Practice"
+		},
+		{
+			"path": "../../../../practice-api"
+		},
+		{
+			"path": "../../../../Sorting"
+		},
+		{
+			"path": "../../../../TestingApp"
+		},
+		{
+			"path": "../../../../Microservices_Beginner_Guide"
+		},
+		{
+			"path": "../../../../reliable-cart-microservice"
+		},
+		{
+			"path": "../../../../ServletAndJSP"
+		},
+		{
+			"path": "../../../../Calling_Servlet"
+		},
+		{
+			"path": "../../../../DailyStatusReportSpringBootProject"
+		},
+		{
+			"path": "../../../../DS_Algorithms"
+		},
+		{
+			"path": "../../../../OnlineRegistrationForm"
+		},
+		{
+			"path": "../../../../Personal_Python_Tutorials"
+		},
+		{
+			"path": "../../../../Python_In_30_Days"
+		},
+		{
+			"path": "../../../../spring_core"
+		}
+	],
+	"settings": {
+		"java.debug.settings.onBuildFailureProceed": true
+	}
+}
